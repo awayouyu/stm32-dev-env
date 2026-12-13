@@ -22,6 +22,9 @@
 # =============================================================================
 include_guard(GLOBAL)
 
+# 使用 newlib-nano 链接（体积更小）；CI 上没有 nano 包时可 -DSTM32_USE_NANO=OFF
+set(STM32_USE_NANO ON CACHE BOOL "使用 newlib-nano（--specs=nano.specs）")
+
 function(stm32_cube_project TARGET)
   cmake_parse_arguments(PARSE_ARGV 1 ARG
     ""
@@ -114,7 +117,7 @@ function(stm32_cube_project TARGET)
   target_link_options(${TARGET} PRIVATE
     ${_cpu_flags}
     -T${ARG_LINKER_SCRIPT}
-    --specs=nano.specs
+    $<$<BOOL:${STM32_USE_NANO}>:--specs=nano.specs>
     --specs=nosys.specs
     -Wl,--gc-sections
     -Wl,-Map=$<TARGET_FILE_DIR:${TARGET}>/${TARGET}.map

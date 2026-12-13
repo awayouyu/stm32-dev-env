@@ -12,21 +12,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 安装 ARM 工具链
+      - name: Install ARM toolchain
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            gcc-arm-none-eabi libnewlib-nano-arm-none-eabi ninja-build
+            gcc-arm-none-eabi libnewlib-arm-none-eabi ninja-build
 
-      - name: 配置
+      - name: Configure
         env:
           ARM_GCC_ROOT: /usr
-        run: cmake --preset debug
+        run: cmake --preset debug -DSTM32_USE_NANO=OFF
 
-      - name: 编译示例工程
+      - name: Build example project
         run: cmake --build --preset debug
 
-      - name: 产物
+      - name: Artifacts
         run: |
           ls -l build/Debug/*.elf build/Debug/*.hex
           arm-none-eabi-size build/Debug/RGB_BREATH.elf

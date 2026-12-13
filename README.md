@@ -151,7 +151,7 @@ stm32-dev-env/
   FLASH 8172 B / 64 KB  (12.47%)
   ```
 
-- CI 使用 Ubuntu 的 `gcc-arm-none-eabi` + newlib-nano 编译同一工程。
+- CI 使用 Ubuntu 的 `gcc-arm-none-eabi`，并加 `-DSTM32_USE_NANO=OFF` 改用标准 newlib，避免依赖单独的 newlib-nano 包。
 - 烧录与调试链路需要真实硬件，未纳入 CI。
 
 ## 平台限制
