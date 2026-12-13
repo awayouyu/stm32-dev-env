@@ -7,7 +7,9 @@
 *.bin binary
 *.elf binary
 
-# GitHub 默认把 examples/ 视为文档目录，导致 C 代码不计入语言统计
+# GitHub 默认把 examples/ 视为示例/第三方代码，导致 C 代码不计入语言统计
 examples/** linguist-documentation=false
-# 第三方 HAL/CMSIS 属于 vendored 代码，不计入第一方统计
+examples/** linguist-vendored=false
+# 第三方 HAL/CMSIS 不计入第一方统计
 examples/**/Drivers/** linguist-vendored=true
+examples/**/Core/** linguist-detectable=true
