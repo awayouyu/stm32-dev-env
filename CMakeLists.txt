@@ -1,5 +1,5 @@
 # =============================================================================
-#  vscode_STM32workspace 顶层构建（通用 STM32 工作区）
+#  stm32-dev-env 顶层构建（通用 STM32 工作区）
 #
 #  - 自动发现子目录中的 CMakeLists.txt，并在同一个构建目录里生成所有工程；
 #  - 自动把「默认调试目标」的 ELF 复制为 build/<配置>/firmware.elf，
@@ -14,7 +14,7 @@
 # =============================================================================
 cmake_minimum_required(VERSION 3.22)
 
-project(vscode_STM32workspace LANGUAGES C ASM)
+project(stm32-dev-env LANGUAGES C ASM)
 
 # 生成 compile_commands.json，供 cpptools / clangd 做精确的 IntelliSense
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
