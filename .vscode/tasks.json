@@ -1,0 +1,194 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": {
+      "PATH": "C:/ST/gcc-arm/bin;C:/ST/openocd/bin;C:/ST/tools/cmake/bin;C:/ST/tools/ninja;${env:PATH}"
+    }
+  },
+  "presentation": {
+    "reveal": "always",
+    "panel": "shared",
+    "clear": false
+  },
+  "tasks": [
+    {
+      "label": "STM32: 配置 (Debug)",
+      "type": "shell",
+      "command": "C:/ST/tools/cmake/bin/cmake.exe",
+      "args": ["--preset", "debug"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "STM32: 配置 (Release)",
+      "type": "shell",
+      "command": "C:/ST/tools/cmake/bin/cmake.exe",
+      "args": ["--preset", "release"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "STM32: 选择工程并编译",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "build"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "STM32: 编译当前项目 (Debug)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "build", "-Current"
+      ],
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "STM32: 选择工程并烧录 (ST-Link)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "flash", "-Method", "stlink"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 选择工程并烧录 (USB DAP-Link)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "flash", "-Method", "dap"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 选择烧录方式",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "flash", "-AskMethod"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 烧录固件 (ST-Link)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "flash", "-Current", "-Method", "stlink"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 烧录固件 (USB DAP-Link)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "flash", "-Current", "-Method", "dap"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 复位并运行",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "reset", "-Current", "-AskMethod"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 列出工程",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32.ps1",
+        "list"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 编译全部 (统一工程)",
+      "type": "shell",
+      "command": "C:/ST/tools/cmake/bin/cmake.exe",
+      "args": ["--build", "--preset", "debug"],
+      "dependsOn": "STM32: 配置 (Debug)",
+      "dependsOrder": "sequence",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "STM32: 编译 (Release)",
+      "type": "shell",
+      "command": "C:/ST/tools/cmake/bin/cmake.exe",
+      "args": ["--build", "--preset", "release"],
+      "dependsOn": "STM32: 配置 (Release)",
+      "dependsOrder": "sequence",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "STM32: 清理 (Debug)",
+      "type": "shell",
+      "command": "C:/ST/tools/cmake/bin/cmake.exe",
+      "args": ["--build", "--preset", "debug", "--target", "clean"],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 全量重建 (Debug)",
+      "type": "shell",
+      "command": "C:/ST/tools/cmake/bin/cmake.exe",
+      "args": ["--build", "--preset", "debug", "--clean-first"],
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "STM32: 显示固件大小",
+      "type": "shell",
+      "command": "C:/ST/gcc-arm/bin/arm-none-eabi-size.exe",
+      "args": ["-A", "build/Debug/firmware.elf"],
+      "dependsOn": "STM32: 编译当前项目 (Debug)",
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: 环境自检",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "tools/STM32-Info.ps1"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

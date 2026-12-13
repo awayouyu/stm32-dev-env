@@ -1,0 +1,87 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "调试当前固件 (OpenOCD + ST-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "serverpath": "C:/ST/openocd/bin/openocd.exe",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/Debug/firmware.elf",
+      "device": "STM32F103C8",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f1x.cfg"
+      ],
+      "searchDir": ["C:/ST/openocd/openocd/scripts"],
+      "gdbPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gdb.exe",
+      "armToolchainPath": "C:/ST/gcc-arm/bin",
+      "svdFile": "C:/ST/svd/STM32F103.svd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "STM32: 编译当前项目 (Debug)",
+      "showDevDebugOutput": "none"
+    },
+    {
+      "name": "附加到当前固件 (OpenOCD + ST-Link)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "openocd",
+      "serverpath": "C:/ST/openocd/bin/openocd.exe",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/Debug/firmware.elf",
+      "device": "STM32F103C8",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f1x.cfg"
+      ],
+      "searchDir": ["C:/ST/openocd/openocd/scripts"],
+      "gdbPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gdb.exe",
+      "armToolchainPath": "C:/ST/gcc-arm/bin",
+      "svdFile": "C:/ST/svd/STM32F103.svd",
+      "showDevDebugOutput": "none"
+    },
+    {
+      "name": "调试 G431 (USB DAP-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "serverpath": "C:/ST/openocd/bin/openocd.exe",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/Debug/firmware.elf",
+      "device": "STM32G431R8",
+      "configFiles": [
+        "interface/cmsis-dap.cfg",
+        "target/stm32g4x.cfg"
+      ],
+      "searchDir": ["C:/ST/openocd/openocd/scripts"],
+      "gdbPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gdb.exe",
+      "armToolchainPath": "C:/ST/gcc-arm/bin",
+      "svdFile": "C:/ST/svd/STM32G431.svd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "STM32: 编译当前项目 (Debug)",
+      "showDevDebugOutput": "none"
+    },
+    {
+      "name": "调试 G431 (ST-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "serverpath": "C:/ST/openocd/bin/openocd.exe",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/Debug/firmware.elf",
+      "device": "STM32G431R8",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32g4x.cfg"
+      ],
+      "searchDir": ["C:/ST/openocd/openocd/scripts"],
+      "gdbPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gdb.exe",
+      "armToolchainPath": "C:/ST/gcc-arm/bin",
+      "svdFile": "C:/ST/svd/STM32G431.svd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "STM32: 编译当前项目 (Debug)",
+      "showDevDebugOutput": "none"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "STM32 (CMake Debug)",
+            "compilerPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gcc.exe",
+            "intelliSenseMode": "gcc-arm",
+            "cStandard": "gnu11",
+            "compileCommands": [
+                "${workspaceFolder}/build/compile_commands.json"
+            ],
+            "includePath": [
+                "${default}",
+                "${workspaceFolder}/Aaaaaa.CODE/Stm32G431R8T6/LED/Drivers/STM32G4xx_HAL_Driver/Inc",
+                "${workspaceFolder}/Aaaaaa.CODE/Stm32G431R8T6/LED/Core/Inc"
+            ]
+        }
+    ]
+}

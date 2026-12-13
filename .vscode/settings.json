@@ -1,0 +1,49 @@
+{
+  "//": "STM32 + VS Code 工作区设置（工具链固定在 C:/ST，无需依赖系统 PATH）",
+
+  "cmake.useCMakePresets": "always",
+  "cmake.configurePreset": "debug",
+  "cmake.buildPreset": "debug",
+  "cmake.configureOnOpen": true,
+  "cmake.cmakePath": "cube-cmake",
+  "cmake.generator": "Ninja",
+  "cmake.parallelJobs": 0,
+  "cmake.sourceDirectory": "${workspaceFolder}",
+
+  "C_Cpp.default.compilerPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gcc.exe",
+  "C_Cpp.default.intelliSenseMode": "gcc-arm",
+  "C_Cpp.default.cStandard": "gnu11",
+  "C_Cpp.intelliSenseEngine": "default",
+  "C_Cpp.intelliSenseEngineFallback": "enabled",
+
+  "stm32cube-ide-clangd.enable": false,
+
+  "cortex-debug.armToolchainPath": "C:/ST/gcc-arm/bin",
+  "cortex-debug.gdbPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gdb.exe",
+  "cortex-debug.openocdPath": "C:/ST/openocd/bin/openocd.exe",
+  "cortex-debug.stlinkPath": "C:/Program Files (x86)/STMicroelectronics/stlink_server/stlinkserver.exe",
+
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\ST\\gcc-arm\\bin;C:\\ST\\openocd\\bin;C:\\ST\\tools\\cmake\\bin;C:\\ST\\tools\\ninja;${env:PATH}"
+  },
+
+  "files.associations": {
+    "*.ioc": "ini",
+    "*.ld": "linkerscript"
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.watcherExclude": {
+    "**/build/**": true
+  },
+  "search.exclude": {
+    "**/build": true,
+    "**/.git": true
+  },
+  "cmake.configureArgs": [
+    "-DCMAKE_COMMAND=cube-cmake"
+  ],
+  "cmake.preferredGenerators": [
+    "Ninja"
+  ]
+}

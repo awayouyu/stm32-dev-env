@@ -1,0 +1,37 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "STM32 工作区"
+    }
+  ],
+  "settings": {
+    "cmake.useCMakePresets": "always",
+    "cmake.configurePreset": "debug",
+    "cmake.buildPreset": "debug",
+    "cmake.configureOnOpen": true,
+    "cmake.cmakePath": "C:/ST/tools/cmake/bin/cmake.exe",
+    "C_Cpp.default.compilerPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gcc.exe",
+    "C_Cpp.default.intelliSenseMode": "gcc-arm",
+    "cortex-debug.openocdPath": "C:/ST/openocd/bin/openocd.exe",
+    "cortex-debug.gdbPath": "C:/ST/gcc-arm/bin/arm-none-eabi-gdb.exe",
+    "cortex-debug.armToolchainPath": "C:/ST/gcc-arm/bin",
+    "stm32cube-ide-clangd.path": "cube",
+    "stm32cube-ide-clangd.arguments": [
+      "starm-clangd",
+      "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gcc*",
+      "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/14.3.1+st.2/bin/arm-none-eabi-g++*"
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode.cpptools",
+      "ms-vscode.cmake-tools",
+      "marus25.cortex-debug",
+      "mcu-debug.memory-view",
+      "mcu-debug.peripheral-viewer",
+      "mcu-debug.rtos-views",
+      "eclipse-cdt.serial-monitor"
+    ]
+  }
+}
