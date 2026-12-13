@@ -1,0 +1,24 @@
+# 构建产物
+build/
+**/build/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.cyclo
+*.list
+
+# IDE / 编辑器
+.vscode/ipch/
+.vscode/*.log
+CMakeUserPresets.json
+.settings/
+.cproject
+.project
+
+# 系统
+Thumbs.db
+desktop.ini
