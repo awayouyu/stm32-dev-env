@@ -1,7 +1,7 @@
 # STM32 + VS Code 开发环境
 
-![firmware-build](https://github.com/Zero2023/stm32-dev-env/actions/workflows/build.yml/badge.svg)
-![license](https://img.shields.io/github/license/Zero2023/stm32-dev-env)
+![firmware-build](https://github.com/awayouyu/stm32-dev-env/actions/workflows/build.yml/badge.svg)
+![license](https://img.shields.io/github/license/awayouyu/stm32-dev-env)
 
 一套**与具体工程解耦**的 STM32 开发环境：CMake + Ninja 构建、GNU Arm GCC 交叉编译、OpenOCD 烧录与调试，VS Code 负责编辑、IntelliSense 和断点调试。把任意 STM32CubeMX 工程放进子目录即可编译，不需要每换一个工程就重配一遍 include、链接脚本和调试配置。
 
