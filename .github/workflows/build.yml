@@ -1,0 +1,32 @@
+name: firmware-build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 ARM 工具链
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-arm-none-eabi libnewlib-nano-arm-none-eabi ninja-build
+
+      - name: 配置
+        env:
+          ARM_GCC_ROOT: /usr
+        run: cmake --preset debug
+
+      - name: 编译示例工程
+        run: cmake --build --preset debug
+
+      - name: 产物
+        run: |
+          ls -l build/Debug/*.elf build/Debug/*.hex
+          arm-none-eabi-size build/Debug/RGB_BREATH.elf
